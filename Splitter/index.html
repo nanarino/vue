@@ -1,0 +1,1297 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><title>分割器</title><meta name="generator" content="Astro v7.4.14"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="/vue/clover.svg"><script fetchpriority="high" src="data:text/javascript;base64,InVzZSBzdHJpY3QiO3ZhciBlO2U9WyJkYXJrIiwibGlnaHQiXSx3aW5kb3cuaGFzT3duUHJvcGVydHkoInRoZW1lIil8fE9iamVjdC5kZWZpbmVQcm9wZXJ0eSh3aW5kb3csInRoZW1lIix7Z2V0OigpPT5sb2NhbFN0b3JhZ2UuZ2V0SXRlbSgidGhlbWUiKT8/ZVsrIXdpbmRvdy5tYXRjaE1lZGlhPy4oIihwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykiKT8ubWF0Y2hlc119KSxkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuZGF0YXNldC50aGVtZT13aW5kb3cudGhlbWU7Ly8jIHNvdXJjZU1hcHBpbmdVUkw9aW5kZXguanMubWFw"></script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/vue/_astro/ClientRouter.astro_astro_type_script_index_0_lang.D1flA_eR.js"></script><link rel="stylesheet" href="/vue/_astro/AlibabaSansHK-55.e7QBGz4U.css" data-nanarino-lit-provide onload="document.documentElement.style.setProperty('--font-family-base', 'AlibabaSansHK-55')"><link rel="stylesheet" href="/vue/_astro/400.Bwy7poBu.css" data-nanarino-lit-provide onload="document.documentElement.style.setProperty('--font-family-mono', 'JetBrains Mono')"><script type="module">document.addEventListener(`astro:after-swap`,()=>{let e=document.documentElement;e.style.setProperty(`--font-family-base`,`AlibabaSansHK-55`),e.style.setProperty(`--font-family-mono`,`JetBrains Mono`)});</script><script src="/vue/_astro/iconify-icon.min.D2vAPERS.js"></script><script type="module" src="/vue/_astro/app.astro_astro_type_script_index_0_lang.BrlTTu-4.js"></script><link rel="stylesheet" href="/vue/_astro/app.CCblq_qH.css"><style>:where(.na-splitter[data-v-075d0fac]){box-sizing:border-box;flex-direction:var(--v3d57c91b);width:100%;min-width:0;height:100%;min-height:0;display:flex}:where(.na-splitter-panel[data-v-3441b515]){box-sizing:border-box;flex-direction:column;flex-grow:0;flex-shrink:1;min-width:0;min-height:0;display:flex;overflow:hidden}:where(.na-splitter-handle){&[data-v-a183c274]{box-sizing:border-box;z-index:1;color:inherit;font:inherit;appearance:none;touch-action:none;user-select:none;--size-splitter-handle:10px;--color-splitter-handle-line:var(--gray-5);--size-splitter-handle-line:2px;--radius-splitter-handle-line:calc(var(--size-splitter-handle-line) / 2);--color-splitter-handle-line--dragging:var(--primary-5);background:0 0;border:0;border-radius:0;flex:none;align-self:stretch;margin:0;padding:0;position:relative}&[data-v-a183c274]:after{content:"";background:oklch(var(--color-splitter-handle-line));border-radius:var(--radius-splitter-handle-line);position:absolute}&[data-orientation=horizontal]{&[data-v-a183c274]{width:var(--size-splitter-handle);min-width:var(--size-splitter-handle);cursor:col-resize}&[data-v-a183c274]:after{width:var(--size-splitter-handle-line);top:0;bottom:0;left:50%;transform:translate(-50%)}}&[data-orientation=vertical]{&[data-v-a183c274]{height:var(--size-splitter-handle);min-height:var(--size-splitter-handle);cursor:row-resize}&[data-v-a183c274]:after{height:var(--size-splitter-handle-line);top:50%;left:0;right:0;transform:translateY(-50%)}}&[data-v-a183c274]:hover:after,&[data-dragging][data-v-a183c274]:after{background:oklch(var(--color-splitter-handle-line--dragging))}&[data-v-a183c274]:focus-visible{outline:1px solid oklch(var(--color-splitter-handle-line--dragging));outline-offset:-1px}}[data-v-8f81a121] .na-button:has(iconify-icon){transform:var(--v942ff4c0);font-size:24px;transition:transform .2s ease-in-out}.stage[data-v-8f81a121]{box-sizing:border-box;background:oklch(var(--gray-3));--color-switch--checked:var(--primary-7);border-radius:12px;height:80vh;padding:8px;display:flex}form[data-v-8f81a121],.list[data-v-8f81a121]{box-sizing:border-box;flex:1;padding:12px;overflow:auto}.list{&[data-v-8f81a121]{background:oklch(var(--gray-2));border-radius:8px;flex-direction:column;gap:8px;display:flex}& p[data-v-8f81a121]{margin:0;line-height:22px}& ul{&[data-v-8f81a121]{gap:6px;margin:0;padding:0;list-style:none;display:grid}& label[data-v-8f81a121]{--indent-checkbox:1.5em;cursor:pointer}}}.shuttle[data-v-8f81a121]{z-index:1;flex-direction:var(--v7b6a9501);gap:1em;display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}section[data-astro-cid-46p6t3df]{padding:1rem}
+span[data-v-a7fe2546]:empty{display:none}button[data-v-a7fe2546]{gap:8px}
+</style></head><body><!-- 換頁遮罩。loading 動畫放進 .nav-mask-loading --><div data-astro-transition-persist="nav-mask" id="nav-mask" hidden aria-hidden="true"><div class="nav-mask-loading"></div></div><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="2hiOiY" prefix="s1" component-url="/vue/_astro/index.W8BB7378.js" component-export="default" renderer-url="/vue/_astro/client.e5z8-55c.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ThemeToggle&quot;,&quot;value&quot;:true}" await-children><button data-primary class="na-button" title="theme toggle" data-round data-v-653c7601><iconify-icon icon="line-md:moon-simple" data-v-653c7601></iconify-icon><iconify-icon icon="line-md:sunny" data-v-653c7601></iconify-icon></button><!--astro:end--></astro-island><section data-astro-cid-46p6t3df><astro-island uid="1g5c91" prefix="s0" component-url="/vue/_astro/Splitter.spec.CO1SUSy8.js" component-export="default" renderer-url="/vue/_astro/client.e5z8-55c.js" props="{&quot;data-astro-cid-46p6t3df&quot;:[0,true]}" ssr client="load" opts="{&quot;name&quot;:&quot;SplitterSpec&quot;,&quot;value&quot;:true}" await-children><main style="display:contents;--v942ff4c0:rotate(0deg);--v7b6a9501:column;" data-astro-cid-46p6t3df="true" data-v-8f81a121><header style="margin-bottom:8px;" data-v-8f81a121><button class="na-button" data-square data-orientation="horizontal" data-v-8f81a121 data-v-a7fe2546><!--[--><iconify-icon icon="line-md:menu-fold-left" data-v-8f81a121></iconify-icon><!--]--><span data-v-a7fe2546><!--[--><!--]--></span><!--[--><!--]--></button></header><div class="stage" data-v-8f81a121><div class="na-splitter" data-orientation="horizontal" data-v-8f81a121 style="--v3d57c91b:row;" data-v-075d0fac><!--[--><div id="s0-0" class="na-splitter-panel" data-orientation="horizontal" data-expanded style="flex-basis:50%;" data-v-8f81a121 data-v-3441b515><!--[--><form data-v-8f81a121><label class="na-form-item" data-v-8f81a121><span data-v-8f81a121>orientation</span><div class="na-input-wrapper" style="width:8em;" data-v-8f81a121><select class="na-select" name="orientation" data-v-8f81a121><button data-v-8f81a121><selectedcontent data-v-8f81a121></selectedcontent><iconify-icon icon="line-md:chevron-down" data-v-8f81a121></iconify-icon></button><option value="horizontal" data-v-8f81a121 selected> horizontal </option><option value="vertical" data-v-8f81a121>vertical</option></select></div></label><label class="na-form-item" data-v-8f81a121><span data-v-8f81a121>collapsed handle</span><div class="na-input-wrapper" data-v-8f81a121><span class="na-switch" data-v-8f81a121><input type="checkbox" class="na-input" checked name="collapsed-handle" data-v-8f81a121><i class="na-switch-mover" data-v-8f81a121></i><span class="na-switch-slot" data-v-8f81a121></span></span></div></label></form><!--]--></div><div class="na-splitter-handle" role="separator" tabindex="0" aria-label="調整第一塊面板" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="0.5" aria-valuenow="0" data-orientation="horizontal" style="" data-v-8f81a121 data-v-a183c274><!--[--><!--]--></div><div id="s0-1" class="na-splitter-panel" data-orientation="horizontal" style="flex-basis:25%;" data-v-8f81a121 data-v-3441b515><!--[--><div class="list" data-v-8f81a121><p data-v-8f81a121>待選</p><ul data-v-8f81a121><!--[--><li data-v-8f81a121><label class="na-checkbox" data-v-8f81a121><input class="na-input" type="checkbox" value="蘋果" data-v-8f81a121><span class="na-checkbox-label" data-v-8f81a121>蘋果</span></label></li><li data-v-8f81a121><label class="na-checkbox" data-v-8f81a121><input class="na-input" type="checkbox" value="香蕉" data-v-8f81a121><span class="na-checkbox-label" data-v-8f81a121>香蕉</span></label></li><li data-v-8f81a121><label class="na-checkbox" data-v-8f81a121><input class="na-input" type="checkbox" value="櫻桃" data-v-8f81a121><span class="na-checkbox-label" data-v-8f81a121>櫻桃</span></label></li><li data-v-8f81a121><label class="na-checkbox" data-v-8f81a121><input class="na-input" type="checkbox" value="葡萄" data-v-8f81a121><span class="na-checkbox-label" data-v-8f81a121>葡萄</span></label></li><li data-v-8f81a121><label class="na-checkbox" data-v-8f81a121><input class="na-input" type="checkbox" value="芒果" data-v-8f81a121><span class="na-checkbox-label" data-v-8f81a121>芒果</span></label></li><!--]--></ul></div><!--]--></div><div class="na-splitter-handle" role="separator" tabindex="0" aria-label="在待選和已選之間搬移" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="0.4" aria-valuenow="0" data-orientation="horizontal" data-v-8f81a121 data-v-a183c274><!--[--><div class="shuttle" data-orientation="horizontal" data-v-8f81a121><button class="na-button sm" data-round disabled data-v-8f81a121 data-v-a7fe2546><!--[--><iconify-icon icon="line-md:arrow-right-circle" data-v-8f81a121></iconify-icon><!--]--><span data-v-a7fe2546><!--[--><!--]--></span><!--[--><!--]--></button><button class="na-button sm" data-round disabled data-v-8f81a121 data-v-a7fe2546><!--[--><iconify-icon icon="line-md:arrow-left-circle" data-v-8f81a121></iconify-icon><!--]--><span data-v-a7fe2546><!--[--><!--]--></span><!--[--><!--]--></button></div><!--]--></div><div id="s0-2" class="na-splitter-panel" data-orientation="horizontal" style="flex-basis:25%;" data-v-8f81a121 data-v-3441b515><!--[--><div class="list" data-v-8f81a121><p data-v-8f81a121>已選</p><ul data-v-8f81a121><!--[--><li data-v-8f81a121><label class="na-checkbox" data-v-8f81a121><input class="na-input" type="checkbox" value="西瓜" data-v-8f81a121><span class="na-checkbox-label" data-v-8f81a121>西瓜</span></label></li><li data-v-8f81a121><label class="na-checkbox" data-v-8f81a121><input class="na-input" type="checkbox" value="桃子" data-v-8f81a121><span class="na-checkbox-label" data-v-8f81a121>桃子</span></label></li><!--]--></ul></div><!--]--></div><!--]--></div></div></main><!--astro:end--></astro-island></section><aside data-astro-cid-4p4pvbuj><section class="na-watermark" data-astro-cid-4p4pvbuj><pre class="na-pre na-pre-components-spec" tabindex="0" data-astro-cid-4p4pvbuj data-language="astro"><code class="na-code"><span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">script</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> setup</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> lang</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">ts</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">import</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> ref</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> useTemplateRef</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> computed</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> }</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">vue</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">import</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> Button</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> }</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">@/lib/Button</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">import</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> Splitter </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">@/lib/Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">import</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> type</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> Orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> SplitterPanelExpose</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> }</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">@/lib/Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> orientation </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> ref</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">(</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">horizontal</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">)</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> transform </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> computed</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">(</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">    ()</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> =></span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> `</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">rotate(</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">${</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">value </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">===</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">vertical</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> ?</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 90</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 0</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">deg)</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">`</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">)</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> directionT </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> computed</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">(</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">()</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> =></span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">    orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">value </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">===</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">horizontal</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> ?</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">column</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">row</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">)</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> formPanel </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> useTemplateRef</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">SplitterPanelExpose</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">(</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">formPanel</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">)</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> collapsedHandle </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> ref</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">(</span><span style="--color-code: from #FF5370 l c h;
+--color-code-dark: from #FF9CAC l c h;">true</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">)</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> source </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> ref</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">([</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">蘋果</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">香蕉</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">櫻桃</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">葡萄</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">芒果</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">])</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> target </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> ref</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">([</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">西瓜</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> "</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">桃子</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">])</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> pickedSource </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> ref</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">string</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">[]</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">([])</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> pickedTarget </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> ref</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">string</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">[]</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">([])</span></span>
+<span class="line"></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">function</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> move</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;"> string</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">[]</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> picked</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;"> string</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">[]</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">)</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">    const</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> moving</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> =</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;">filter</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">item</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> =></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> picked</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;">includes</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">item</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">))</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">    return</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">        from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> from</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;">filter</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">item</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> =></span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> !</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">picked</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;">includes</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">item</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">))</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">        moving</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">    }</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">script</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">template</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">main</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> style</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">display: contents</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">header</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> style</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">margin-bottom: 8px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">            &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Button</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                #</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">prefix</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                square</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">data-orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                @click</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                    () => {</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                        if (!formPanel) return</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                        if (formPanel.collapsed) formPanel.expand()</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                        else formPanel.collapse()</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                    }</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                "</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">            ></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">iconify-icon</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">icon</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">`line-md:menu-${formPanel?.collapsed ? 'un' : ''}fold-left`</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">            &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Button</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">        &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">header</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">stage</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">            &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">panel</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                    ref</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">formPanel</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">size</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">{ init: 0.5, min: 0.5, max: 0.8 }</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                    collapsible</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                ></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">form</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> @submit.prevent</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-form-item</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-input-wrapper</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> style</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">width: 8em</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">select</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                    class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-select</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                    v-model</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                    name</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                ></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">button</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">selectedcontent</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">>&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">selectedcontent</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">iconify-icon</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                            icon</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">line-md:chevron-down</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                        /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">button</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">option</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> value</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">horizontal</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">                                        horizontal</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">option</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">option</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> value</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">vertical</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">vertical</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">option</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">select</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-form-item</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">collapsed handle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-input-wrapper</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-switch</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">input</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        type</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">checkbox</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-input</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        v-model</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">collapsedHandle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        name</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">collapsed-handle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">i</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-switch-mover</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">>&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">i</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-switch-slot</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">>&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">form</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">panel</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">handle</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                    v-show</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">collapsedHandle || !formPanel?.collapsed</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                    label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">調整第一塊面板</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">panel</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">size</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">{ init: 0.25, min: 0.1 }</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">list</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">p</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">待選</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">p</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">ul</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">li</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> v-for</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">item of source</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">key</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">item</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-checkbox</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">input</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-input</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        v-model</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">pickedSource</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        type</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">checkbox</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                        :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">value</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">item</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-checkbox-label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                        {{</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> item </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}}</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">li</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">ul</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">panel</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">handle</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">在待選和已選之間搬移</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">shuttle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">data-orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">orientation</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Button</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            #</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">prefix</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                            size</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">sm</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                            round</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">disabled</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">pickedSource.length === 0</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                            @click</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                () => {</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    const next = move(source, pickedSource)</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    source = next.from</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    target = [...target, ...next.moving]</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    pickedSource = []</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                }</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            "</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        ></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">iconify-icon</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> icon</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">line-md:arrow-right-circle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Button</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Button</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            #</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">prefix</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                            size</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">sm</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                            round</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">disabled</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">pickedTarget.length === 0</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                            @click</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                () => {</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    const next = move(target, pickedTarget)</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    target = next.from</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    source = [...source, ...next.moving]</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                    pickedTarget = []</span></span>
+<span class="line"><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">                                }</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            "</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        ></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">iconify-icon</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> icon</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">line-md:arrow-left-circle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Button</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">handle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">panel</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">size</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">{ init: 0.25, min: 0.1 }</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">list</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">p</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">已選</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">p</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">ul</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">li</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> v-for</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">item of target</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">key</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">item</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-checkbox</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">input</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-input</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        v-model</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">pickedTarget</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">                                        type</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">checkbox</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                        :</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;">value</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">item</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    /></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> class</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">=</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #91B859 l c h;
+--color-code-dark: from #C3E88D l c h;">na-checkbox-label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">"</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                        {{</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> item </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}}</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">span</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                                &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                            &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">li</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                        &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">ul</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">                &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">panel</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">            &#x3C;/</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">Splitter</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">        &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">div</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">    &#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">main</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">template</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">style</span><span style="--color-code: from #9C3EDA l c h;
+--color-code-dark: from #C792EA l c h;"> scoped</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">:deep(</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">na-button</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">):has(iconify-icon) </span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">{</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    transition</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> transform </span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;">0.2s</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> ease-in-out</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    transform</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> v-bind(transform)</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    font-size</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 24px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">stage</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    display</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> flex</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    box-sizing</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> border-box</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    height</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 80vh</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    padding</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 8px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    border-radius</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 12px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    background</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> oklch</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">(</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;">var</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">--gray-3</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">));</span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">    --color-switch--checked</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> var</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">--primary-7</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">);</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}</span></span>
+<span class="line"><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">form</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">list</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    box-sizing</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> border-box</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    flex</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 1</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    padding</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 12px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    overflow</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> auto</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">list</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    display</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> flex</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    flex-direction</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> column</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    gap</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 8px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    border-radius</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 8px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    background</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> oklch</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">(</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;">var</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">(</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">--gray-2</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">));</span></span>
+<span class="line"><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">    p</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">        margin</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 0</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">        line-height</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 22px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">    }</span></span>
+<span class="line"><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">    ul</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">        margin</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 0</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">        padding</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 0</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">        list-style</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> none</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">        display</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> grid</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">        gap</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 6px</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">        label</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;">            --indent-checkbox</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 1.5em</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">            cursor</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> pointer</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">        }</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">    }</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">.</span><span style="--color-code: from #E2931D l c h;
+--color-code-dark: from #FFCB6B l c h;">shuttle</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;"> {</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    position</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> absolute</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    z-index</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 1</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    top</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 50%</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    left</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 50%</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    transform</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #6182B8 l c h;
+--color-code-dark: from #82AAFF l c h;"> translate</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">(</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;">-50%</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">,</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> -50%</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">);</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    display</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> flex</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    gap</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #F76D47 l c h;
+--color-code-dark: from #F78C6C l c h;"> 1em</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #8796B0 l c h;
+--color-code-dark: from #B2CCD6 l c h;">    flex-direction</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">:</span><span style="--color-code: from #90A4AE l c h;
+--color-code-dark: from #EEFFFF l c h;"> v-bind(directionT)</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">;</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">}</span></span>
+<span class="line"><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">&#x3C;/</span><span style="--color-code: from #E53935 l c h;
+--color-code-dark: from #F07178 l c h;">style</span><span style="--color-code: from #39ADB5 l c h;
+--color-code-dark: from #89DDFF l c h;">></span></span></code></pre></section></aside></body></html>
