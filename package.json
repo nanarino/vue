@@ -26,21 +26,21 @@
         "@nanarino/stylus": "^2.0.5"
     },
     "dependencies": {
-        "vue": "^3.5.44"
+        "vue": "^3.5.46"
     },
     "devDependencies": {
-        "@astrojs/vue": "^7.0.3",
+        "@astrojs/vue": "^7.1.6",
         "@fontsource/jetbrains-mono": "^5.3.0",
         "@holy-two/data-theme": "^0.0.7",
-        "@shikijs/transformers": "^4.5.0",
+        "@shikijs/transformers": "^4.6.0",
         "@types/d3-shape": "^3.2.0",
-        "astro": "^7.3.8",
-        "d3-shape": "^3.2.0",
+        "astro": "^7.4.13",
+        "d3-shape": "^3.2.1",
         "dedent": "^1.7.2",
         "iconify-icon": "^2.3.0",
         "smooth-corners": "^1.1.0",
         "style-to-object": "^1.0.14",
-        "vite": "^8.3.4"
+        "vite": "^8.4.0"
     },
     "pnpm": {
         "overrides": {
