@@ -1,0 +1,16 @@
+---
+import App from "@/layouts/app.astro"
+import ButtonGroupSpec from "@/examples/ButtonGroup.spec.vue"
+---
+
+<App title="按鈕組">
+    <section>
+        <ButtonGroupSpec client:only="vue" />
+    </section>
+</App>
+
+<style>
+    section {
+        padding: 1rem;
+    }
+</style>

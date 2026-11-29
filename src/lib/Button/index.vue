@@ -29,6 +29,7 @@ async function handleClick(event: MouseEvent) {
         :data-ghost="ghost ? '' : null"
         :disabled
         @click="handleClick"
+        :type="props.type"
     >
         <slot name="prefix" :loading />
         <span><slot /></span>
