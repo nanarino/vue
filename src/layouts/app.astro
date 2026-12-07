@@ -54,24 +54,29 @@ const github = Astro.props.github || Astro.props.frontmatter?.github
     </body>
 </html>
 
-<style>
+<style is:global>
     #nav-mask {
         position: fixed;
         z-index: 100;
         inset: 0;
         display: grid;
         place-items: center;
-        color-scheme: light;
-        background: Canvas;
+        background: transparent;
         cursor: progress;
-
-        :root[data-theme="dark"] & {
-            color-scheme: dark;
+        &[hidden] {
+            display: none;
         }
     }
 
-    #nav-mask[hidden] {
-        display: none;
+    .nav-mask-loading {
+        width: min(46vmin, 420px);
+        aspect-ratio: 1;
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: transparent;
+        }
     }
 
     body {

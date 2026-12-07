@@ -3,6 +3,7 @@ import smoothCorners from "smooth-corners?url"
 // 需要引入一下 window上有宣告theme
 import type { Theme as _Theme } from "@holy-two/data-theme"
 import message from "./message"
+import { bindNavMask } from "./navMask"
 
 declare global {
     namespace CSS {
@@ -14,8 +15,7 @@ declare global {
 function instantSwap(
     callback?: ViewTransitionUpdateCallback | StartViewTransitionOptions,
 ) {
-    const run =
-        typeof callback === "function" ? callback : callback?.update
+    const run = typeof callback === "function" ? callback : callback?.update
     const updateCallbackDone = Promise.resolve().then(() => run?.())
     const finished = updateCallbackDone.then(
         () => undefined,
@@ -37,14 +37,13 @@ if (
     document.startViewTransition = instantSwap
 }
 
-const navMask = () => document.getElementById("nav-mask")
+const navMaskElement = document.getElementById("nav-mask")
+const navMask = navMaskElement ? bindNavMask(navMaskElement) : null
 document.addEventListener("astro:before-preparation", () => {
-    navMask()?.removeAttribute("hidden")
-    document.documentElement.style.overflow = "hidden"
+    navMask?.show()
 })
 document.addEventListener("astro:page-load", () => {
-    navMask()?.setAttribute("hidden", "")
-    document.documentElement.style.overflow = ""
+    navMask?.ready()
 })
 
 if (CSS && "paintWorklet" in CSS) {
