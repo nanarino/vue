@@ -3,44 +3,52 @@ import { ref } from "vue"
 import { Button } from "@/lib/Button"
 import { message } from "@/scripts/client/message"
 const display = ref<"grid" | "flex">("grid")
+function handleButtonClick(e: MouseEvent) {
+    const btn = (e.target as HTMLElement)?.closest("button")
+    if (!(btn instanceof HTMLButtonElement)) return
+    return message({
+        content: btn.title || btn.innerText,
+        primary: Object.hasOwn(btn.dataset, "primary")
+            ? btn.dataset.primary || true
+            : null,
+    })
+}
 </script>
 <template>
     <main style="display: contents">
         <section>
-            <Button @click="() => message('常規')"> 常規 </Button>
-            <Button
-                @click="() => message({ content: '主題', primary: 'primary' })"
-                primary
-            >
-                主題
-            </Button>
+            <Button @click="handleButtonClick"> 常規 </Button>
+            <Button @click="handleButtonClick" primary> 主題 </Button>
             <div class="icons">
-                <Button ghost primary="success" round title="健康碼">
+                <Button
+                    ghost
+                    primary="success"
+                    round
+                    title="健康碼"
+                    @click="handleButtonClick"
+                >
                     <template #prefix>
                         <iconify-icon icon="line-md:cellphone-arrow-up" />
                     </template>
                 </Button>
-                <Button primary="warning" square title="手機禁止">
+                <Button
+                    primary="warning"
+                    square
+                    title="手機禁止"
+                    @click="handleButtonClick"
+                >
                     <template #suffix>
                         <iconify-icon icon="line-md:cellphone-off-twotone" />
                     </template>
                 </Button>
             </div>
-            <Button
-                @click="() => message({ content: '危險', primary: 'danger' })"
-                primary="danger"
-                size="lg"
-            >
+            <Button @click="handleButtonClick" primary="danger" size="lg">
                 危險
                 <template #suffix>
                     <iconify-icon icon="twemoji:fearful-face" />
                 </template>
             </Button>
-            <Button
-                @click="() => message({ content: '警告', primary: 'warning' })"
-                primary="warning"
-                size="sm"
-            >
+            <Button @click="handleButtonClick" primary="warning" size="sm">
                 <template #prefix>
                     <iconify-icon icon="material-symbols:warning-rounded" />
                 </template>

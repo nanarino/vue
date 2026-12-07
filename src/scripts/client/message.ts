@@ -22,9 +22,9 @@ export class Launcher {
                    */
                   content?: string
                   /**
-                   * 主題 4種 其他非空值等效於傳primary
+                   * 主題 `"success" | "danger" | "warning" | "primary"` 其他非空值等效於傳primary
                    */
-                  primary?: "success" | "danger" | "warning" | "primary"
+                  primary?: any
                   /**
                    * 持續時間
                    */
@@ -33,7 +33,7 @@ export class Launcher {
                    * 額外的樣式 需要設置primary後才生效
                    */
                   style?: Record<string, string>
-              }
+              },
     ) {
         const msg = document.createElement("div")
         let duration: number = 2000

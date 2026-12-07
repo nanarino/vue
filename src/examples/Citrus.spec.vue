@@ -7,18 +7,20 @@ const count = ref(0)
 const strokeWidth = ref(18)
 const items = computed(() =>
     [
-        { color: "oklch(var(--red-4)", key: "red" },
-        { color: "oklch(var(--orange-4)", key: "orange", title: "orange" },
-        { color: "oklch(var(--gold-4)", key: "gold" },
-        { color: "oklch(var(--yellow-4)", key: "yellow" },
-        { color: "oklch(var(--lime-4)", key: "lime" },
-        { color: "oklch(var(--green-4)", key: "green" },
-        { color: "oklch(var(--cyan-4)", key: "cyan" },
-        { color: "oklch(var(--blue-4)", key: "blue" },
-        { color: "oklch(var(--purple-4)", key: "purple" },
-        { color: "oklch(var(--pinkpurple-4)", key: "pinkpurple" },
-        { color: "oklch(var(--magenta-4)", key: "magenta" },
-    ].slice(0, count.value)
+        { key: "red" },
+        { key: "orange", title: "orange" },
+        { key: "gold" },
+        { key: "yellow" },
+        { key: "lime" },
+        { key: "green" },
+        { key: "cyan" },
+        { key: "blue" },
+        { key: "purple" },
+        { key: "pinkpurple" },
+        { key: "magenta" },
+    ]
+        .map(i => ({ ...i, color: `oklch(var(--${i.key}-4))` }))
+        .slice(0, count.value),
 )
 
 function handleItemClick(item: Item) {
