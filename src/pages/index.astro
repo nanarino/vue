@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL
     <div class="hero">
         <header>
             <section class="logo-bg">
-                <LiquidLogo imageUrl={cloverUrl} client:only="vue" />
+                <LiquidLogo imageUrl={cloverUrl} client:load />
             </section>
             <nav class="logo">
                 <a
@@ -98,8 +98,8 @@ const base = import.meta.env.BASE_URL
     }
 
     /*
-     * 多出来的一屏滚动距离里 header 吸顶，logo-bg 先被推出画面；
-     * 这段滚完 sticky 松开，页面才继续往下走。
+     * 多出來的一屏滾動距離裡 header 吸頂，logo-bg 先被推出畫面；
+     * 這段滾完 sticky 鬆開，頁面才繼續往下走。
      */
     @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
@@ -118,7 +118,7 @@ const base = import.meta.env.BASE_URL
                 top: 0;
 
                 .logo-bg {
-                    /* var() 让压缩器没法把时间线并进 animation 简写，否则构建后整条声明会被浏览器丢掉 */
+                    /* var() 讓壓縮器沒法把時間線併進 animation 簡寫，否則構建後整條聲明會被瀏覽器丟掉 */
                     --scroll-timeline: --hero;
                     animation: logo-bg-exit linear both;
                     animation-timeline: var(--scroll-timeline);

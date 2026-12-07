@@ -12,21 +12,21 @@ import type {
     ExtendedOptions,
 } from "./types"
 
-// 坐标转换函数保持不变
+// 座標轉換函數保持不變
 const polarToX = (angle: number, distance: number): number =>
     Math.cos(angle - Math.PI / 2) * distance
 
 const polarToY = (angle: number, distance: number): number =>
     Math.sin(angle - Math.PI / 2) * distance
 
-// 点坐标转换为字串
+// 點座標轉換為字串
 const points = (points: Points): string => {
     return points
         .map(point => `${point[0].toFixed(4)},${point[1].toFixed(4)}`)
         .join(" ")
 }
 
-// 无平滑效果的路径生成
+// 無平滑效果的路徑生成
 const noSmoothing = (points: Points): string => {
     if (points.length === 0) return ""
 
@@ -37,7 +37,7 @@ const noSmoothing = (points: Points): string => {
     return d + "z"
 }
 
-// 生成轴线元素
+// 生成軸線元素
 const axis =
     <T extends Exclude<string, "class">>(opt: ExtendedOptions<T>) =>
     (col: Column<T>): VNode => {
@@ -53,7 +53,7 @@ const axis =
         })
     }
 
-// 生成数据形状元素
+// 生成數據形狀元素
 const shape =
     <T extends Exclude<string, "class">>(
         columns: Column<T>[],
@@ -102,7 +102,7 @@ const scale = <T extends Exclude<string, "class">>(
     })
 }
 
-// 生成标题元素
+// 生成標題元素
 const caption =
     <T extends Exclude<string, "class">>(opt: ExtendedOptions<T>) =>
     (col: Column<T>): VNode => {
@@ -120,7 +120,7 @@ const caption =
         )
     }
 
-// 默认配置
+// 默認配置
 const defaults: Options<string> = {
     size: 100,
     axes: true,
@@ -139,9 +139,9 @@ const defaults: Options<string> = {
     }),
 }
 
-// 主渲染函数
+// 主渲染函數
 export const renderRadarChart = <T extends string>(
-    // 从data的key里剔除class
+    // 從data的key裡剔除class
     columnsData: Record<Exclude<T, "class">, string>,
     data: Data<T>[],
     opt: Partial<Options<T>> = {}

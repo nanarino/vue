@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shallowRef, useTemplateRef, ref, h } from "vue"
+import { shallowRef, useTemplateRef, ref, h, onMounted } from "vue"
 import { ImageUploader, type Image } from "@/lib/ImageUploader"
 import { message } from "@/scripts/client/message"
 
@@ -18,14 +18,21 @@ const change = async (item: {
     console.log(ImageUploaderRef.value?.size)
 }
 
-// 初始相片
-void (async function init() {
-    const res = await fetch(`${import.meta.env.BASE_URL}images/IMG_2568.json`)
-    const IMG_2568 = (await res.json()) as Image
-    if (IMG_2568.url)
-        IMG_2568.url = IMG_2568.url.replace(/^\//, import.meta.env.BASE_URL)
-    imgs.value = [IMG_2568]
-})()
+// 初始相片。只在瀏覽器裡取，服務端 fetch 無法解析站內路徑
+onMounted(async () => {
+    try {
+        const res = await fetch(
+            `${import.meta.env.BASE_URL}images/IMG_2568.json`,
+        )
+        if (!res.ok) return
+        const IMG_2568 = (await res.json()) as Image
+        if (IMG_2568.url)
+            IMG_2568.url = IMG_2568.url.replace(/^\//, import.meta.env.BASE_URL)
+        imgs.value = [IMG_2568]
+    } catch (error) {
+        console.error(error)
+    }
+})
 
 // 測試 `v-if`
 const hidden = ref(false)

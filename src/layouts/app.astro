@@ -32,13 +32,22 @@ const github = Astro.props.github || Astro.props.frontmatter?.github
             href={import.meta.env.BASE_URL + "clover.svg"}
         />
         <script is:inline fetchpriority="high" src={themeIIFE}></script>
-        <ClientRouter />
+        <ClientRouter fallback="swap" />
         <FontInject />
         <script is:inline src={iconifyIIFE}></script>
         <script src="@/scripts/client/init"></script>
     </head>
     <body>
-        <ThemeToggle client:only="vue" />
+        <!-- 換頁遮罩。loading 動畫放進 .nav-mask-loading -->
+        <div
+            id="nav-mask"
+            transition:persist="nav-mask"
+            hidden
+            aria-hidden="true"
+        >
+            <div class="nav-mask-loading"></div>
+        </div>
+        <ThemeToggle client:load />
         <slot />
         <Code />
         <Footer github={github} />
@@ -46,6 +55,25 @@ const github = Astro.props.github || Astro.props.frontmatter?.github
 </html>
 
 <style>
+    #nav-mask {
+        position: fixed;
+        z-index: 100;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color-scheme: light;
+        background: Canvas;
+        cursor: progress;
+
+        :root[data-theme="dark"] & {
+            color-scheme: dark;
+        }
+    }
+
+    #nav-mask[hidden] {
+        display: none;
+    }
+
     body {
         width: 100%;
         overflow-x: hidden;

@@ -13,7 +13,7 @@ const getName = (path: string) => path?.match?.(/[^/]*$/)?.[0]
     {
         menu.map(item => {
             /**
-             * 菜单
+             * 菜單
              */
             if (
                 Array.isArray((item as menu).children) &&
@@ -42,7 +42,7 @@ const getName = (path: string) => path?.match?.(/[^/]*$/)?.[0]
                 )
             }
             /**
-             * 當前页面
+             * 當前頁面
              */
             if (RegExp(`^${base}${item.path}\/?$`).test(Astro.url.pathname)) {
                 return
@@ -61,7 +61,7 @@ const getName = (path: string) => path?.match?.(/[^/]*$/)?.[0]
                 )*/
             }
             /**
-             * 页面
+             * 頁面
              */
             return (
                 <div
@@ -82,10 +82,10 @@ const getName = (path: string) => path?.match?.(/[^/]*$/)?.[0]
 
 <style>
     .na-menu-item {
-        /** 负片强制主题互补色 */
+        /** 負片強制主題互補色 */
         mix-blend-mode: difference;
         color: #fff;
-        /** 牺牲多级菜单的能力 换取自适应宽度 */
+        /** 犧牲多級菜單的能力 換取自適應寬度 */
         position: unset;
         width: 0;
         a {

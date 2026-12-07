@@ -96,7 +96,7 @@ async function handleLoadError(e: Event, img: Image, i: number) {
 
 const remove = async (index: number) => {
     const removed_image = images.value.splice(index, 1)
-    images.value = [...images.value] // 相当于emit('update:modelValue')
+    images.value = [...images.value] // 相當於emit('update:modelValue')
     await props.customRevokeUrl(removed_image[0])
     await nextTick()
     emit("change", {

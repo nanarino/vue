@@ -20,11 +20,11 @@ export interface ImageUploaderProps {
     accept?: string[]
     /**數量限制 */
     limit?: number
-    /**自訂生成URL 并挂到File上 */
+    /**自訂生成URL 並掛到File上 */
     customCreateUrl?: (
         raw: File | LocalInputFileImage
     ) => Promise<Image> | Image
-    /**自訂銷毀 銷毀先前挂到File上URL */
+    /**自訂銷毀 銷毀先前掛到File上URL */
     customRevokeUrl?: (img: Image | LocalInputFileImage) => Promise<void> | void
     appendText?: string
     removeText?: string

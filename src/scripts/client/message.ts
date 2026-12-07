@@ -1,11 +1,13 @@
 import { sleep } from "@/scripts/common"
 
 export class Launcher {
-    private queue!: HTMLDivElement
-    constructor(parentElement: HTMLElement = document.body) {
-        this.reset(parentElement)
+    private queue?: HTMLDivElement
+    constructor(parentElement?: HTMLElement) {
+        if (typeof document !== "undefined" && document.body)
+            this.reset(parentElement)
     }
     reset(parentElement: HTMLElement = document.body) {
+        if (typeof document === "undefined" || !parentElement) return
         this.queue?.remove()
         this.queue = document.createElement("div")
         this.queue.className = `na-message-queue`
@@ -16,19 +18,19 @@ export class Launcher {
             | string
             | {
                   /**
-                   * 内容 相当于直接传string
+                   * 內容 相當於直接傳string
                    */
                   content?: string
                   /**
-                   * 主题 4种 其他非空值等效于传primary
+                   * 主題 4種 其他非空值等效於傳primary
                    */
                   primary?: "success" | "danger" | "warning" | "primary"
                   /**
-                   * 持续时间
+                   * 持續時間
                    */
                   duration?: number
                   /**
-                   * 额外的样式 需要设置primary后才生效
+                   * 額外的樣式 需要設置primary後才生效
                    */
                   style?: Record<string, string>
               }
@@ -44,6 +46,8 @@ export class Launcher {
             style = content.style ?? {}
             content = `${content.content ?? "☘"}`
         }
+        if (!this.queue) this.reset()
+        if (!this.queue) return
         msg.innerHTML = `
             <div class="na-message">
                 <p class="na-paragraph">${content}</p>
@@ -60,7 +64,7 @@ export class Launcher {
         await sleep(duration)
         msg.style.opacity = "0"
         msg.style.height = "0"
-        await sleep(2000) // 2000对应 transition height 2s
+        await sleep(2000) // 2000對應 transition height 2s
         this.queue.removeChild(msg)
     }
 }

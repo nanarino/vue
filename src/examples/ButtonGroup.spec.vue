@@ -48,76 +48,80 @@ function actionsOf(row: (typeof rows)[number]): {
     <main style="display: contents">
         <section class="na-table-wrapper">
             <table class="na-table" style="min-width: 30em">
-                <tr>
-                    <th>名稱</th>
-                    <th>狀態</th>
-                    <th>操作</th>
-                </tr>
-                <tr v-for="row of rows" :key="row.name">
-                    <td>{{ row.name }}</td>
-                    <td>{{ row.status }}</td>
-                    <td>
-                        <ButtonGroup
-                            :max
-                            class="button-group"
-                            @no-more="closeTopPopover"
-                        >
-                            <Button
-                                v-for="action in actionsOf(row)"
-                                :key="action.label"
-                                size="sm"
-                                :primary="action.primary"
-                                @click="action.run"
+                <thead>
+                    <tr>
+                        <th>名稱</th>
+                        <th>狀態</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="row of rows" :key="row.name">
+                        <td>{{ row.name }}</td>
+                        <td>{{ row.status }}</td>
+                        <td>
+                            <ButtonGroup
+                                :max
+                                class="button-group"
+                                @no-more="closeTopPopover"
                             >
-                                {{ action.label }}
-                            </Button>
-                            <!-- 根據需要維護 open 或 popoverEl 來控製 popover 顯示 -->
-                            <template
-                                #dropdown="{
-                                    overflow,
-                                    render,
-                                    popoverEl,
-                                    setPopoverEl,
-                                }"
-                            >
-                                <div
-                                    class="na-popover-wrapper"
-                                    :style="`anchor-name: --popover-wrapper-${row.name}`"
+                                <Button
+                                    v-for="action in actionsOf(row)"
+                                    :key="action.label"
+                                    size="sm"
+                                    :primary="action.primary"
+                                    @click="action.run"
                                 >
-                                    <Button
-                                        size="sm"
-                                        @click="
-                                            (
-                                                popoverEl as HTMLDialogElement
-                                            )?.showPopover()
-                                        "
+                                    {{ action.label }}
+                                </Button>
+                                <!-- 根據需要維護 open 或 popoverEl 來控製 popover 顯示 -->
+                                <template
+                                    #dropdown="{
+                                        overflow,
+                                        render,
+                                        popoverEl,
+                                        setPopoverEl,
+                                    }"
+                                >
+                                    <div
+                                        class="na-popover-wrapper"
+                                        :style="`anchor-name: --popover-wrapper-${row.name}`"
                                     >
-                                        更多
-                                    </Button>
-                                    <dialog
-                                        class="na-popover sm"
-                                        popover
-                                        :style="`position-anchor: --popover-wrapper-${row.name}`"
-                                        :ref="
-                                            el => {
-                                                setPopoverEl(
-                                                    el as HTMLDialogElement,
-                                                )
-                                            }
-                                        "
-                                    >
-                                        <form method="dialog">
-                                            <component
-                                                :is="render"
-                                                :nodes="overflow"
-                                            />
-                                        </form>
-                                    </dialog>
-                                </div>
-                            </template>
-                        </ButtonGroup>
-                    </td>
-                </tr>
+                                        <Button
+                                            size="sm"
+                                            @click="
+                                                (
+                                                    popoverEl as HTMLDialogElement
+                                                )?.showPopover()
+                                            "
+                                        >
+                                            更多
+                                        </Button>
+                                        <dialog
+                                            class="na-popover sm"
+                                            popover
+                                            :style="`position-anchor: --popover-wrapper-${row.name}`"
+                                            :ref="
+                                                el => {
+                                                    setPopoverEl(
+                                                        el as HTMLDialogElement,
+                                                    )
+                                                }
+                                            "
+                                        >
+                                            <form method="dialog">
+                                                <component
+                                                    :is="render"
+                                                    :nodes="overflow"
+                                                />
+                                            </form>
+                                        </dialog>
+                                    </div>
+                                </template>
+                            </ButtonGroup>
+                        </td>
+                    </tr>
+                </tbody>
             </table>
         </section>
         <form class="settings" @submit.prevent>
