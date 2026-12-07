@@ -63,20 +63,9 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
 ]
 ---
 
-{
-    code &&
-        (is_spec ? (
-            <aside>
-                <section class="na-watermark">
-                    <Code
-                        code={code}
-                        lang={lang}
-                        themes={themes}
-                        transformers={transformers}
-                    />
-                </section>
-            </aside>
-        ) : (
+{code &&
+    (is_spec ? (
+        <aside>
             <section class="na-watermark">
                 <Code
                     code={code}
@@ -85,8 +74,17 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
                     transformers={transformers}
                 />
             </section>
-        ))
-}
+        </aside>
+    ) : (
+        <section class="na-watermark">
+            <Code
+                code={code}
+                lang={lang}
+                themes={themes}
+                transformers={transformers}
+            />
+        </section>
+    ))}
 
 <style>
     aside {
@@ -104,6 +102,10 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
 
     section {
         --border-radius-watermark: var(--border-radius-lg);
+        --background-watermark: url("/watermark.svg");
+        :root[data-theme="dark"] & {
+            filter: hue-rotate(180deg);
+        }
     }
 </style>
 
@@ -142,7 +144,7 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
     }
     /** .line.diff.remove {...} */
     .highlighted-word {
-        border: 2pt solid oklch(var(--primary-3));
+        border: 2pt solid oklch(var(--success-4));
         border-radius: var(--border-radius-sm);
     }
 
