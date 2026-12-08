@@ -153,7 +153,7 @@ function actionsOf(row: (typeof rows)[number]): {
 form.settings {
     margin: 2em;
     selectedcontent + iconify-icon {
-        font-size: 16px;
+        font-size: 1em;
         color: oklch(var(--gray-6));
     }
 }

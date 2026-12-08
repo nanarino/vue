@@ -20,8 +20,8 @@ button {
     backdrop-filter: blur(8px);
     position: fixed;
     z-index: 9;
-    bottom: 16px;
-    right: 16px;
+    bottom: 1em;
+    right: 1em;
 
     display: grid;
     --padding-horizontal-button: 16px;

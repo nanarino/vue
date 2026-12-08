@@ -185,7 +185,7 @@ onBeforeUnmount(async () => {
 .na-image-uploader {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
+    gap: 1em;
 
     @media screen and (max-width: 1650px) and (min-width: 1024px) {
         & {
