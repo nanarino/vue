@@ -1,0 +1,16 @@
+---
+import App from "@/layouts/app.astro"
+import SplitterSpec from "@/examples/Splitter.spec.vue"
+---
+
+<App title="分割器">
+    <section>
+        <SplitterSpec client:load />
+    </section>
+</App>
+
+<style>
+    section {
+        padding: 1rem;
+    }
+</style>
