@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
     </div>
 </template>
 <style scoped>
-.na-splitter-handle {
+:where(.na-splitter-handle) {
     position: relative;
     flex: 0 0 auto;
     align-self: stretch;
@@ -142,43 +142,48 @@ onBeforeUnmount(() => {
     appearance: none;
     touch-action: none;
     user-select: none;
-}
-.na-splitter-handle[data-orientation="horizontal"] {
-    width: 10px;
-    min-width: 10px;
-    cursor: col-resize;
-}
-.na-splitter-handle[data-orientation="vertical"] {
-    height: 10px;
-    min-height: 10px;
-    cursor: row-resize;
-}
-.na-splitter-handle::after {
-    content: "";
-    position: absolute;
-    background: oklch(var(--gray-5));
-    border-radius: 1px;
-}
-.na-splitter-handle[data-orientation="horizontal"]::after {
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 2px;
-    transform: translateX(-50%);
-}
-.na-splitter-handle[data-orientation="vertical"]::after {
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 2px;
-    transform: translateY(-50%);
-}
-.na-splitter-handle:hover::after,
-.na-splitter-handle[data-dragging]::after {
-    background: oklch(var(--pinkpurple-5));
-}
-.na-splitter-handle:focus-visible {
-    outline: 1px solid oklch(var(--pinkpurple-5));
-    outline-offset: -1px;
+    --size-splitter-handle: 10px;
+    --color-splitter-handle-line: var(--gray-5);
+    --size-splitter-handle-line: 2px;
+    --radius-splitter-handle-line: calc(var(--size-splitter-handle-line) / 2);
+    &::after {
+        content: "";
+        position: absolute;
+        background: oklch(var(--color-splitter-handle-line));
+        border-radius: var(--radius-splitter-handle-line);
+    }
+    &[data-orientation="horizontal"] {
+        width: var(--size-splitter-handle);
+        min-width: var(--size-splitter-handle);
+        cursor: col-resize;
+        &::after {
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: var(--size-splitter-handle-line);
+            transform: translateX(-50%);
+        }
+    }
+    &[data-orientation="vertical"] {
+        height: var(--size-splitter-handle);
+        min-height: var(--size-splitter-handle);
+        cursor: row-resize;
+        &::after {
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: var(--size-splitter-handle-line);
+            transform: translateY(-50%);
+        }
+    }
+    --color-splitter-handle-line--dragging: var(--primary-5);
+    &:hover::after,
+    &[data-dragging]::after {
+        background: oklch(var(--color-splitter-handle-line--dragging));
+    }
+    &:focus-visible {
+        outline: 1px solid oklch(var(--color-splitter-handle-line--dragging));
+        outline-offset: -1px;
+    }
 }
 </style>

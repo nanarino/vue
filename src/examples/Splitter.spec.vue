@@ -160,12 +160,12 @@ function move(from: string[], picked: string[]) {
 :deep(.na-button):has(iconify-icon) {
     transition: transform 0.2s ease-in-out;
     transform: v-bind(transform);
-}
-iconify-icon {
-    display: contents;
+    iconify-icon {
+        display: contents;
+    }
 }
 .fold {
-    margin: 8px;
+    margin-bottom: 8px;
     font-size: 24px;
 }
 .stage {
@@ -174,7 +174,7 @@ iconify-icon {
     height: 80vh;
     padding: 8px;
     border-radius: 12px;
-    background: oklch(var(--gray-1));
+    background: oklch(var(--gray-3));
 }
 form,
 .list {
@@ -188,7 +188,7 @@ form,
     flex-direction: column;
     gap: 8px;
     border-radius: 8px;
-    background: oklch(var(--gray-3));
+    background: oklch(var(--gray-2));
     p {
         margin: 0;
         line-height: 22px;
