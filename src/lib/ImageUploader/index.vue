@@ -51,13 +51,14 @@ async function handleDrop(e: DragEvent) {
 }
 
 const files_setup_effect = async (
-    files: FileList | (LocalInputFileImage | File | Image)[]
+    files: FileList | (LocalInputFileImage | File | Image)[],
 ) =>
     Promise.all(
         Array.from(files)
             .filter(
                 // 過濾格式不正確的檔案
-                v => props.accept.filter(t => new RegExp(t).test(v.type)).length
+                v =>
+                    props.accept.filter(t => new RegExp(t).test(v.type)).length,
             )
             .map(async file => {
                 // 沒有URL 是新輸入的相片
@@ -67,7 +68,7 @@ const files_setup_effect = async (
                     return props.customCreateUrl(file)
                 // 非輸入的相片 或是已遠端持久化過的URL
                 return file
-            })
+            }),
     )
 
 const append = async (files: FileList | (File | Image)[]) => {
@@ -106,7 +107,7 @@ const remove = async (index: number) => {
 }
 
 const size = computed(() =>
-    images.value.reduce((size, file) => size + file.size, 0)
+    images.value.reduce((size, file) => size + file.size, 0),
 )
 
 defineExpose({ append, remove, size, files_setup_effect })
@@ -182,24 +183,10 @@ onBeforeUnmount(async () => {
 </template>
 
 <style scoped>
-.na-image-uploader {
+:where(.na-image-uploader) {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 1em;
-
-    @media screen and (max-width: 1650px) and (min-width: 1024px) {
-        & {
-            /** 代碼塊在右側 且熒幕較小時 */
-            grid-template-columns: repeat(3, 1fr);
-        }
-    }
-
-    @media screen and (min-width: 1024px) {
-        & {
-            /** 代碼塊在右側時 需要減去代碼塊寬度 */
-            max-width: calc(100vw - var(--max-width-code-aside, 540px));
-        }
-    }
 
     @media screen and (max-width: 876px) {
         & {

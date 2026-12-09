@@ -5,8 +5,7 @@ import {
     h,
     watch,
     createTextVNode,
-    computed,
-    type VNode,
+    type FunctionalComponent,
 } from "vue"
 import type { TabGroupProps, TabPanelInject, TabPanelProps, TabLabel } from "."
 import close from "../../assets/close.svg?raw"
@@ -23,22 +22,14 @@ const props = withDefaults(defineProps<TabGroupProps<T>>(), {
         }),
 })
 const data = reactive<TabPanelInject<T>["data"]>([])
-const labels = computed(
-    () =>
-        Object.fromEntries(
-            data.map(tab => [
-                tab.label,
-                props.renderLabelsText?.(tab.label as T) ??
-                    createTextVNode(tab.label as T),
-            ])
-        ) as Record<T, VNode>
-)
+const renderLabel: FunctionalComponent<{ label: T }> = ({ label }) =>
+    props.renderLabelsText?.(label) ?? createTextVNode(label)
 const active = defineModel<T | undefined>("modelValue", { required: true })
 watch(active, v =>
     emit(
         "change",
-        data.find(x => x.label === v)
-    )
+        data.find(x => x.label === v),
+    ),
 )
 const emit = defineEmits<{
     change: [tab?: TabPanelProps]
@@ -65,7 +56,7 @@ provide<TabPanelInject>("tabPanelInject", {
                 :data-active="active === tab.label || null"
             >
                 <button class="na-tab-name" @click="active = tab.label as T">
-                    <component :is="labels[tab.label as T]" />
+                    <component :is="renderLabel" :label="tab.label as T" />
                 </button>
                 <button
                     class="na-tab-operation"
@@ -73,17 +64,17 @@ provide<TabPanelInject>("tabPanelInject", {
                     @click="
                         () => {
                             const index = data.findLastIndex(
-                                x => x.label === tab.label
+                                x => x.label === tab.label,
                             )
                             data.splice(
                                 0,
                                 Infinity,
-                                ...data.filter(x => x.label !== tab.label)
+                                ...data.filter(x => x.label !== tab.label),
                             )
                             if (active === tab.label) {
                                 active =
-                                    data.at(index)?.label as T ??
-                                    data.at(-1)?.label as T ??
+                                    (data.at(index)?.label as T) ??
+                                    (data.at(-1)?.label as T) ??
                                     ''
                             }
                             emit('close', tab)
@@ -111,7 +102,7 @@ main {
     flex: 1;
     overflow-y: hidden;
 }
-.na-tab-operation :deep(svg) {
+:where(.na-tab-operation) :deep(svg) {
     width: 1em;
     height: 1em;
 }

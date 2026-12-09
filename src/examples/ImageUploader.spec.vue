@@ -40,6 +40,7 @@ const hidden = ref(false)
 <template>
     <main style="display: contents">
         <ImageUploader
+            class="uploader"
             v-if="!hidden"
             v-model="imgs"
             :limit="9"
@@ -74,6 +75,21 @@ const hidden = ref(false)
     </main>
 </template>
 <style scoped>
+.uploader {
+    @media screen and (max-width: 1650px) and (min-width: 1024px) {
+        & {
+            /** 代碼塊在右側 且熒幕較小時 */
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media screen and (min-width: 1024px) {
+        & {
+            /** 代碼塊在右側時 需要減去代碼塊寬度 */
+            max-width: calc(100vw - var(--max-width-code-aside, 540px));
+        }
+    }
+}
 form {
     margin: 2em;
 }
