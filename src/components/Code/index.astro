@@ -91,7 +91,7 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
         margin: 1rem;
         border-radius: var(--border-radius-lg);
         overflow: hidden;
-        max-width: var(--max-width-code-aside);
+        max-width: var(--max-width-code-aside, unset);
 
         & :global(.na-pre-components-spec) {
             /** 與aside、section一致 在出現outline時表現正常  */
@@ -146,10 +146,6 @@ const transformers: Parameters<typeof Code>[0]["transformers"] = [
     .highlighted-word {
         border: 2pt solid oklch(var(--success-4));
         border-radius: var(--border-radius-sm);
-    }
-
-    :root {
-        --max-width-code-aside: 660px;
     }
 
     body:has(.na-pre-components-spec) {

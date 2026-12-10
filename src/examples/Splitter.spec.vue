@@ -12,6 +12,7 @@ const directionT = computed(() =>
     orientation.value === "horizontal" ? "column" : "row",
 )
 const formPanel = useTemplateRef<SplitterPanelExpose>("formPanel")
+const collapsedHandle = ref(true)
 const source = ref(["蘋果", "香蕉", "櫻桃", "葡萄", "芒果"])
 const target = ref(["西瓜", "桃子"])
 const pickedSource = ref<string[]>([])
@@ -27,10 +28,9 @@ function move(from: string[], picked: string[]) {
 </script>
 <template>
     <main style="display: contents">
-        <header>
+        <header style="margin-bottom: 8px">
             <Button
                 square
-                class="fold"
                 :data-orientation="orientation"
                 @click="
                     () => {
@@ -41,7 +41,7 @@ function move(from: string[], picked: string[]) {
                 "
             >
                 <iconify-icon
-                    :icon="`line-md:menu-${formPanel?.collapsed ? 'unfold' : 'fold'}-left`"
+                    :icon="`line-md:menu-${formPanel?.collapsed ? 'un' : ''}fold-left`"
                 />
             </Button>
         </header>
@@ -59,7 +59,6 @@ function move(from: string[], picked: string[]) {
                                 <select
                                     class="na-select"
                                     v-model="orientation"
-                                    id="orientation"
                                     name="orientation"
                                 >
                                     <button>
@@ -75,9 +74,27 @@ function move(from: string[], picked: string[]) {
                                 </select>
                             </div>
                         </label>
+                        <label class="na-form-item">
+                            <span>collapsed handle</span>
+                            <div class="na-input-wrapper">
+                                <span class="na-switch">
+                                    <input
+                                        type="checkbox"
+                                        class="na-input"
+                                        v-model="collapsedHandle"
+                                        name="collapsed-handle"
+                                    />
+                                    <i class="na-switch-mover"></i>
+                                    <span class="na-switch-slot"></span>
+                                </span>
+                            </div>
+                        </label>
                     </form>
                 </Splitter.panel>
-                <Splitter.handle label="調整第一塊面板" />
+                <Splitter.handle
+                    v-show="collapsedHandle || !formPanel?.collapsed"
+                    label="調整第一塊面板"
+                />
                 <Splitter.panel :size="{ init: 0.25, min: 0.1 }">
                     <div class="list">
                         <p>待選</p>
@@ -160,13 +177,10 @@ function move(from: string[], picked: string[]) {
 :deep(.na-button):has(iconify-icon) {
     transition: transform 0.2s ease-in-out;
     transform: v-bind(transform);
+    font-size: 24px;
     iconify-icon {
         display: contents;
     }
-}
-.fold {
-    margin-bottom: 8px;
-    font-size: 24px;
 }
 .stage {
     display: flex;
@@ -175,6 +189,7 @@ function move(from: string[], picked: string[]) {
     padding: 8px;
     border-radius: 12px;
     background: oklch(var(--gray-3));
+    --color-switch--checked: var(--primary-7);
 }
 form,
 .list {
@@ -205,7 +220,6 @@ form,
         }
     }
 }
-
 .shuttle {
     position: absolute;
     z-index: 1;
@@ -215,8 +229,5 @@ form,
     display: flex;
     gap: 1em;
     flex-direction: v-bind(directionT);
-    button {
-        font-size: 24px;
-    }
 }
 </style>

@@ -189,23 +189,17 @@ onBeforeUnmount(async () => {
     gap: 1em;
 
     @media screen and (max-width: 876px) {
-        & {
-            /** 較小熒幕 ipad mini 竪屏 */
-            grid-template-columns: repeat(3, 1fr);
-        }
+        /** 較小熒幕 ipad mini 竪屏 */
+        grid-template-columns: repeat(3, 1fr);
     }
 
     @media screen and (max-width: 540px) {
-        & {
-            /** 手機 */
-            grid-template-columns: 1fr 1fr;
-        }
+        /** 手機 */
+        grid-template-columns: 1fr 1fr;
     }
 
     @media screen and (max-width: 360px) {
-        & {
-            grid-template-columns: 1fr;
-        }
+        grid-template-columns: 1fr;
     }
 
     .na-image {

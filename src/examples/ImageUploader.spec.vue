@@ -74,20 +74,23 @@ const hidden = ref(false)
         </form>
     </main>
 </template>
+<style>
+@media screen and (min-width: 1024px) {
+    :root {
+        --max-width-code-aside: 660px;
+    }
+}
+</style>
 <style scoped>
 .uploader {
     @media screen and (max-width: 1650px) and (min-width: 1024px) {
-        & {
-            /** 代碼塊在右側 且熒幕較小時 */
-            grid-template-columns: repeat(3, 1fr);
-        }
+        /** 代碼塊在右側 且熒幕較小時 */
+        grid-template-columns: repeat(3, 1fr);
     }
 
     @media screen and (min-width: 1024px) {
-        & {
-            /** 代碼塊在右側時 需要減去代碼塊寬度 */
-            max-width: calc(100vw - var(--max-width-code-aside, 540px));
-        }
+        /** 代碼塊在右側時 需要減去代碼塊寬度 */
+        max-width: calc(100vw - var(--max-width-code-aside, 540px));
     }
 }
 form {

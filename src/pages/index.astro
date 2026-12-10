@@ -178,7 +178,6 @@ const base = import.meta.env.BASE_URL
     }
 
     nav.pages {
-        padding: 2em;
         background: oklch(var(--black));
         h2 {
             padding: 0 2rem;
@@ -187,16 +186,16 @@ const base = import.meta.env.BASE_URL
     }
 
     main.readme {
-        padding: 2em;
         margin: 2em;
         :global(.na-watermark:has(.na-pre)) {
             margin: 0 -1rem;
         }
     }
 
-    @media screen and (width <= 768px) {
-        nav.pages,
-        main.readme {
+    nav.pages,
+    main.readme {
+        padding: 2em;
+        @media screen and (width <= 768px) {
             padding: 2em 0;
         }
     }
