@@ -21,25 +21,23 @@ function handleButtonClick(e: MouseEvent) {
             <Button @click="handleButtonClick" primary> 主題 </Button>
             <div class="icons">
                 <Button
+                    #prefix
                     ghost
                     primary="success"
                     round
                     title="健康碼"
                     @click="handleButtonClick"
                 >
-                    <template #prefix>
-                        <iconify-icon icon="line-md:cellphone-arrow-up" />
-                    </template>
+                    <iconify-icon icon="line-md:cellphone-arrow-up" />
                 </Button>
                 <Button
+                    #suffix
                     primary="warning"
                     square
                     title="手機禁止"
                     @click="handleButtonClick"
                 >
-                    <template #suffix>
-                        <iconify-icon icon="line-md:cellphone-off-twotone" />
-                    </template>
+                    <iconify-icon icon="line-md:cellphone-off-twotone" />
                 </Button>
             </div>
             <Button @click="handleButtonClick" primary="danger" size="lg">

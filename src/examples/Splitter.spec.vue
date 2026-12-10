@@ -30,6 +30,7 @@ function move(from: string[], picked: string[]) {
     <main style="display: contents">
         <header style="margin-bottom: 8px">
             <Button
+                #prefix
                 square
                 :data-orientation="orientation"
                 @click="
@@ -118,6 +119,7 @@ function move(from: string[], picked: string[]) {
                 <Splitter.handle label="在待選和已選之間搬移">
                     <div class="shuttle" :data-orientation="orientation">
                         <Button
+                            #prefix
                             size="sm"
                             round
                             :disabled="pickedSource.length === 0"
@@ -133,6 +135,7 @@ function move(from: string[], picked: string[]) {
                             <iconify-icon icon="line-md:arrow-right-circle" />
                         </Button>
                         <Button
+                            #prefix
                             size="sm"
                             round
                             :disabled="pickedTarget.length === 0"
@@ -178,9 +181,6 @@ function move(from: string[], picked: string[]) {
     transition: transform 0.2s ease-in-out;
     transform: v-bind(transform);
     font-size: 24px;
-    iconify-icon {
-        display: contents;
-    }
 }
 .stage {
     display: flex;
